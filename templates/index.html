@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Weather</h1>
+    <form id="search">
+      <input id="city" placeholder="Search a city, e.g. Colombo" autocomplete="off" required>
+      <button type="submit">Search</button>
+    </form>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" data-units="metric" class="on">°C</button>
+      <button type="button" data-units="imperial">°F</button>
+    </div>
+    <p id="message" role="status"></p>
+    <section id="result" hidden>
+      <div class="now">
+        <div>
+          <h2 id="place"></h2>
+          <p id="desc"></p>
+        </div>
+        <div class="temp"><span id="icon"></span><span id="temp"></span></div>
+      </div>
+      <ul class="details">
+        <li>Feels like <b id="feels"></b></li>
+        <li>Humidity <b id="humidity"></b></li>
+        <li>Wind <b id="wind"></b></li>
+      </ul>
+      <h3>5-day forecast</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
